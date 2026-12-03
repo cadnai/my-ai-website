@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b13" />
+  <title>Cadnai — Your smart AI assistant</title>
+  <meta name="description" content="Meet Cadnai, your smart AI assistant for ideas, learning, writing and getting things done." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090b13;--panel:#111522;--panel2:#171d2d;--line:rgba(255,255,255,.09);--muted:#9aa4bb;--text:#f5f7ff;--blue:#7c8cff;--cyan:#65e4e0}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1c2450 0,transparent 36%),radial-gradient(ellipse at 90% 15%,#12343a 0,transparent 28%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}
+    button,textarea{font:inherit}.shell{max-width:1180px;margin:auto;padding:24px 28px 36px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px}.brand{display:flex;align-items:center;gap:11px;font:700 25px "Space Grotesk";letter-spacing:-1px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#081018;font-weight:800;font-size:21px;box-shadow:0 8px 30px #657aff55}.status{border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:#c8d1e5;font-size:12px;background:#ffffff08}.dot{display:inline-block;width:7px;height:7px;background:#5de1a0;border-radius:50%;margin-right:7px;box-shadow:0 0 12px #5de1a0}
+    .hero{text-align:center;margin:0 auto 30px;max-width:760px}.eyebrow{color:#aab5ff;text-transform:uppercase;letter-spacing:2.4px;font-size:11px;font-weight:700}.hero h1{font:700 clamp(38px,6vw,66px)/1.04 "Space Grotesk";letter-spacing:-3px;margin:15px 0}.gradient{background:linear-gradient(90deg,#a9b4ff,#72e6e0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;line-height:1.7;margin:0 auto;max-width:590px}
+    .workspace{display:grid;grid-template-columns:245px 1fr;gap:16px;max-width:1000px;margin:auto}.sidebar,.chat{border:1px solid var(--line);background:linear-gradient(145deg,#141a2aee,#0f1320ee);border-radius:22px;box-shadow:0 24px 80px #0005}.sidebar{padding:18px;height:fit-content}.newchat{width:100%;border:0;border-radius:12px;padding:12px;background:linear-gradient(100deg,#8290ff,#68dcd8);color:#09101a;font-weight:700;cursor:pointer}.side-label{font-size:10px;color:#77839e;text-transform:uppercase;letter-spacing:1.7px;margin:25px 0 11px}.feature{display:flex;align-items:center;gap:10px;color:#c8d0e3;padding:10px 8px;border-radius:10px;font-size:13px}.feature span{font-size:17px}.tip{margin-top:20px;padding:13px;border:1px solid var(--line);border-radius:13px;color:#aab4c9;font-size:11px;line-height:1.6;background:#ffffff05}
+    .chat{min-height:490px;display:flex;flex-direction:column;overflow:hidden}.chat-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.assistant{display:flex;align-items:center;gap:10px;font-weight:700}.mini-logo{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#081018;font-weight:800}.sub{font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}.model{font-size:11px;color:#b7c1d8;background:#ffffff0a;border:1px solid var(--line);padding:7px 10px;border-radius:9px}
+    .messages{padding:25px 22px;display:flex;flex-direction:column;gap:17px;flex:1;min-height:300px;max-height:470px;overflow-y:auto}.msg{display:flex;gap:10px;max-width:88%;align-items:flex-start}.msg.user{align-self:flex-end;flex-direction:row-reverse}.avatar{width:27px;height:27px;flex:0 0 27px;border-radius:9px;background:#252d47;display:grid;place-items:center;font-size:12px}.user .avatar{background:#263d4a}.bubble{padding:12px 14px;border:1px solid var(--line);border-radius:4px 14px 14px 14px;background:#ffffff08;color:#e6eaf5;font-size:13px;line-height:1.65;white-space:pre-wrap}.user .bubble{background:#333e76aa;border-radius:14px 4px 14px 14px}.welcome-title{font-weight:700;color:white;margin-bottom:5px}.suggestions{display:flex;gap:8px;flex-wrap:wrap;padding:0 22px 17px}.suggestion{border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:#bac5df;background:#ffffff05;font-size:11px;cursor:pointer}.suggestion:hover{border-color:#8995ff;color:white}
+    .composer{padding:14px 17px 17px;border-top:1px solid var(--line)}.input-wrap{display:flex;gap:10px;align-items:flex-end;border:1px solid #6574b366;background:#090d18;border-radius:15px;padding:10px 10px 10px 14px}.input-wrap:focus-within{border-color:#8794ff;box-shadow:0 0 0 3px #8794ff18}textarea{resize:none;outline:0;border:0;background:transparent;color:white;flex:1;min-height:27px;max-height:120px;font-size:13px;line-height:1.5}textarea::placeholder{color:#75819b}.send{border:0;border-radius:10px;width:36px;height:36px;background:linear-gradient(135deg,#8995ff,#66dcd8);color:#09101a;font-size:18px;font-weight:800;cursor:pointer}.send:disabled{opacity:.45;cursor:wait}.footnote{text-align:center;color:#68738b;font-size:10px;margin-top:10px}.bottom{text-align:center;color:#68738b;font-size:11px;margin:22px 0 0}.typing{color:#aeb8ce;font-size:12px}
+    @media(max-width:760px){.shell{padding:18px 14px}.top{margin-bottom:35px}.workspace{grid-template-columns:1fr}.sidebar{display:none}.hero h1{letter-spacing:-2px}.chat{min-height:530px}.messages{max-height:430px}.status{font-size:10px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><div class="logo">C</div>cadnai<span style="color:#7f8cff">.</span></div>
+      <div class="status"><span class="dot"></span>AI assistant ready</div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">A smarter way to get things done</div>
+      <h1>Meet your new <span class="gradient">thinking partner.</span></h1>
+      <p>Ask questions, explore ideas, learn something new, or turn a big task into simple next steps. Start a conversation with Cadnai.</p>
+    </section>
+    <section class="workspace">
+      <aside class="sidebar">
+        <button class="newchat" id="newChat">＋ &nbsp; New conversation</button>
+        <div class="side-label">What Cadnai can do</div>
+        <div class="feature"><span>✦</span> Brainstorm ideas</div>
+        <div class="feature"><span>⌘</span> Help with writing</div>
+        <div class="feature"><span>◈</span> Explain tough topics</div>
+        <div class="feature"><span>↗</span> Plan projects</div>
+        <div class="feature"><span>⌁</span> Write and debug code</div>
+        <div class="tip">✨ <b>Tip</b><br>Tell Cadnai what you're trying to achieve and include any useful details. You can always ask a follow-up.</div>
+      </aside>
+      <section class="chat">
+        <div class="chat-head">
+          <div class="assistant"><div class="mini-logo">C</div><div>Cadnai<div class="sub">Your personal AI assistant</div></div></div>
+          <div class="model">✧ Smart mode</div>
+        </div>
+        <div class="messages" id="messages">
+          <div class="msg"><div class="avatar">C</div><div class="bubble"><div class="welcome-title">Hey! I'm Cadnai. 👋</div>I'm here to help you think, create, and figure things out. What would you like to work on today?</div></div>
+        </div>
+        <div class="suggestions">
+          <button class="suggestion">Give me creative ideas</button>
+          <button class="suggestion">Explain something simply</button>
+          <button class="suggestion">Help me plan my day</button>
+        </div>
+        <form class="composer" id="chatForm">
+          <div class="input-wrap"><textarea id="prompt" rows="1" placeholder="Message Cadnai..." required></textarea><button class="send" id="send" aria-label="Send message">↑</button></div>
+          <div class="footnote">Cadnai can make mistakes. Check important information.</div>
+        </form>
+      </section>
+    </section>
+    <footer class="bottom">© 2026 Cadnai · Built to help you do more with your ideas</footer>
+  </main>
+<script>
+const messages = document.getElementById('messages');
+const form = document.getElementById('chatForm');
+const input = document.getElementById('prompt');
+const send = document.getElementById('send');
+function addMessage(role, text) {
+  const row = document.createElement('div');
+  row.className = 'msg ' + role;
+  const avatar = document.createElement('div'); avatar.className = 'avatar'; avatar.textContent = role === 'user' ? 'You' : 'C';
+  const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text;
+  row.append(avatar, bubble); messages.append(row); messages.scrollTop = messages.scrollHeight;
+}
+async function ask(text) {
+  addMessage('user', text);
+  send.disabled = true;
+  const waiting = document.createElement('div'); waiting.className = 'msg'; waiting.innerHTML = '<div class="avatar">C</div><div class="bubble typing">Cadnai is thinking…</div>';
+  messages.append(waiting); messages.scrollTop = messages.scrollHeight;
+  try {
+    const response = await fetch('/api/chat', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Something went wrong.');
+    waiting.remove(); addMessage('assistant', data.reply);
+  } catch (error) {
+    waiting.remove();
+    addMessage('assistant', error.message.includes('fetch') || error.message.includes('Failed')
+      ? 'The AI connection is not set up yet. Add your API key to the server .env file and restart the app. See README.md for setup steps.'
+      : 'I could not complete that request: ' + error.message);
+  } finally { send.disabled = false; input.focus(); }
+}
+form.addEventListener('submit', e => {e.preventDefault(); const text=input.value.trim(); if(!text)return; input.value=''; input.style.height='auto'; ask(text);});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';});
+document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{input.value=b.textContent;input.focus();}));
+document.getElementById('newChat').addEventListener('click',()=>{messages.innerHTML='<div class="msg"><div class="avatar">C</div><div class="bubble"><div class="welcome-title">Fresh start. ✨</div>What would you like to work on?</div></div>';input.focus();});
+</script>
+</body>
+</html>
